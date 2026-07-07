@@ -3,7 +3,13 @@ import type { Motion } from "@/types";
 import { DifficultyBadge } from "./DifficultyBadge";
 import { Ruby } from "./Ruby";
 
-export function MotionCard({ motion }: { motion: Motion }) {
+export function MotionCard({
+  motion,
+  mastered = false,
+}: {
+  motion: Motion;
+  mastered?: boolean;
+}) {
   const categoryPath: Record<string, string> = {
     "arm-motion": "arm-motions",
     step: "steps",
@@ -19,7 +25,14 @@ export function MotionCard({ motion }: { motion: Motion }) {
       className="block bg-surface rounded-2xl shadow-sm border border-primary-light/30 p-5 hover:shadow-md hover:-translate-y-0.5 transition-all"
     >
       <div className="flex items-start justify-between gap-2 mb-2">
-        <h3 className="font-bold text-lg text-text">{motion.nameJa}</h3>
+        <h3 className="font-bold text-lg text-text">
+          {mastered && (
+            <span className="mr-1" title="マスター済み" aria-label="マスター済み">
+              ⭐
+            </span>
+          )}
+          {motion.nameJa}
+        </h3>
         <DifficultyBadge difficulty={motion.difficulty} />
       </div>
       <p className="text-sm text-text-muted leading-relaxed">

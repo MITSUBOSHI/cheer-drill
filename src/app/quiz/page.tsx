@@ -5,7 +5,7 @@ import { Ruby } from "@/components/Ruby";
 export const metadata: Metadata = {
   title: "クイズに挑戦 | チアドリル",
   description:
-    "チアリーディングのアームモーションやステップをクイズで復習しよう！何問正解できるかな？",
+    "チアリーディングのアームモーション・ステップ・ジャンプ・ターン・キックをクイズで復習しよう！何問正解できるかな？",
 };
 
 export default function QuizPage() {
@@ -15,7 +15,7 @@ export default function QuizPage() {
         <Ruby>クイズに挑戦!</Ruby>
       </h1>
       <p className="text-text-muted mb-6">
-        <Ruby>モーションの名前を当てよう！全5問のクイズにチャレンジ！</Ruby>
+        <Ruby>モーションの名前を当てよう！好きなカテゴリをえらんでチャレンジ！</Ruby>
       </p>
       <QuizClient />
     </div>

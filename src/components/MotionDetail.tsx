@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import type { Motion } from "@/types";
+import { setChecklist, useChecklistState } from "@/lib/progress";
 import { DifficultyBadge } from "./DifficultyBadge";
 import { Ruby } from "./Ruby";
 
@@ -15,16 +16,20 @@ export function MotionDetail({
   backHref: string;
   backLabel: string;
 }) {
-  const [checked, setChecked] = useState<boolean[]>(
-    () => new Array(motion.tips.length).fill(false)
+  const checklistState = useChecklistState();
+  const stored = checklistState[motion.id];
+  const checked = useMemo(
+    () =>
+      stored && stored.length === motion.tips.length
+        ? stored
+        : new Array<boolean>(motion.tips.length).fill(false),
+    [stored, motion.tips.length]
   );
 
   const toggle = (index: number) => {
-    setChecked((prev) => {
-      const next = [...prev];
-      next[index] = !next[index];
-      return next;
-    });
+    const next = [...checked];
+    next[index] = !next[index];
+    setChecklist(motion.id, next);
   };
 
   const completedCount = checked.filter(Boolean).length;
@@ -129,6 +134,7 @@ export function MotionDetail({
             {motion.tips.map((tip, i) => (
               <li key={i}>
                 <button
+                  data-testid="tip-check"
                   onClick={() => toggle(i)}
                   className="flex items-start gap-3 w-full text-left p-2 rounded-lg hover:bg-bg transition-colors"
                 >

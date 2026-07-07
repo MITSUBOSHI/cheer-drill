@@ -17,17 +17,10 @@ export interface Motion {
 }
 
 export interface ChecklistState {
-  [motionId: string]: boolean;
+  [motionId: string]: boolean[];
 }
 
 export interface QuizQuestion {
   correctMotion: Motion;
   choices: Motion[];
-}
-
-export interface QuizState {
-  questions: QuizQuestion[];
-  currentIndex: number;
-  score: number;
-  isFinished: boolean;
 }

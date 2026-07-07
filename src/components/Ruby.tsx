@@ -350,6 +350,7 @@ const furiganaDict: [string, string][] = [
   ["変えず", "かえず"],
   ["包む", "つつむ"],
   ["学ぼう", "まなぼう"],
+  ["好きな", "すきな"],
   ["学べる", "まなべる"],
   ["来て", "きて"],
   ["片手版", "かたてばん"],
@@ -457,10 +458,8 @@ function renderMatch(matchText: string, reading: string, keyBase: number): React
 
   // 非漢字セグメントをアンカーにしてreadingを分割するregexを構築
   const regexParts: string[] = [];
-  let kanjiCount = 0;
   for (const seg of segments) {
     if (seg.isKanji) {
-      kanjiCount++;
       regexParts.push("(.+?)");
     } else {
       regexParts.push(seg.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
