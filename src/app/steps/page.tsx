@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { steps } from "@/data/steps";
-import { MotionList } from "@/components/MotionList";
-import { Ruby } from "@/components/Ruby";
+import { categoryById } from "@/data/categories";
+import { CategoryIndexPage } from "@/components/CategoryIndexPage";
 
 export const metadata: Metadata = {
   title: "ステップバリエーション一覧 | チアドリル",
@@ -11,14 +10,9 @@ export const metadata: Metadata = {
 
 export default function StepsPage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-extrabold text-text mb-2">
-        ステップバリエーション
-      </h1>
-      <p className="text-text-muted mb-6">
-        <Ruby>リズムに合わせて楽しくステップ！6種類のステップバリエーションを練習しよう！</Ruby>
-      </p>
-      <MotionList motions={steps} />
-    </div>
+    <CategoryIndexPage
+      category={categoryById["step"]}
+      description="音楽に合わせて足を動かすステップ。どんな動きか動画で見ながら、足を出す順番をたしかめよう！"
+    />
   );
 }

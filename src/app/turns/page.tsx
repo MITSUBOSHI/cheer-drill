@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { turns } from "@/data/turns";
-import { MotionList } from "@/components/MotionList";
-import { Ruby } from "@/components/Ruby";
+import { categoryById } from "@/data/categories";
+import { CategoryIndexPage } from "@/components/CategoryIndexPage";
 
 export const metadata: Metadata = {
   title: "ターン一覧 | チアドリル",
@@ -11,14 +10,9 @@ export const metadata: Metadata = {
 
 export default function TurnsPage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-extrabold text-text mb-2">
-        ターン
-      </h1>
-      <p className="text-text-muted mb-6">
-        <Ruby>きれいに回ろう！4種類のターンテクニックを練習しよう！</Ruby>
-      </p>
-      <MotionList motions={turns} />
-    </div>
+    <CategoryIndexPage
+      category={categoryById["turn"]}
+      description="体の軸をまっすぐにして回る技。足の運びや目線のコツを、ひとつずつ見てみよう！"
+    />
   );
 }

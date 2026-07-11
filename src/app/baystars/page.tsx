@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Ruby } from "@/components/Ruby";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 
 export const metadata: Metadata = {
   title: "BayStars | チアドリル",
@@ -39,15 +40,7 @@ export default function BayStarsPage() {
             <h2 className="font-bold text-lg text-text mb-3">
               <Ruby>{video.title}</Ruby>
             </h2>
-            <div className="relative w-full pt-[56.25%] rounded-xl overflow-hidden bg-gray-100">
-              <iframe
-                className="absolute inset-0 w-full h-full"
-                src={`https://www.youtube.com/embed/${video.id}`}
-                title={video.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
+            <YouTubeEmbed videoId={video.id} title={video.title} className="rounded-xl" />
           </div>
         ))}
       </div>

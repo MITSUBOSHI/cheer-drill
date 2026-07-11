@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { kicks } from "@/data/kicks";
-import { MotionList } from "@/components/MotionList";
-import { Ruby } from "@/components/Ruby";
+import { categoryById } from "@/data/categories";
+import { CategoryIndexPage } from "@/components/CategoryIndexPage";
 
 export const metadata: Metadata = {
   title: "キック一覧 | チアドリル",
@@ -11,14 +10,9 @@ export const metadata: Metadata = {
 
 export default function KicksPage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-extrabold text-text mb-2">
-        キック
-      </h1>
-      <p className="text-text-muted mb-6">
-        <Ruby>かっこよく蹴り上げよう！4種類のキックテクニックを練習しよう！</Ruby>
-      </p>
-      <MotionList motions={kicks} />
-    </div>
+    <CategoryIndexPage
+      category={categoryById["kick"]}
+      description="足を元気よく上げるキックの技。体の向きやつま先の形を見て、かっこよく決めよう！"
+    />
   );
 }

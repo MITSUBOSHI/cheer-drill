@@ -2,11 +2,7 @@
  * ふりがな辞書のカバレッジテスト
  * データファイル内の全テキストから漢字を抽出し、辞書で対応できない漢字を検出する
  */
-import { armMotions } from "./arm-motions";
-import { steps } from "./steps";
-import { jumps } from "./jumps";
-import { turns } from "./turns";
-import { kicks } from "./kicks";
+import { allMotions } from "./categories";
 
 // Ruby.tsx の辞書を直接importできないため、辞書の単語リストを抽出するヘルパー
 // 辞書ファイルから全エントリを読み込む
@@ -34,7 +30,6 @@ function extractKanji(text: string): string[] {
 }
 
 function collectAllText(): string[] {
-  const allMotions = [...armMotions, ...steps, ...jumps, ...turns, ...kicks];
   const texts: string[] = [];
 
   for (const m of allMotions) {

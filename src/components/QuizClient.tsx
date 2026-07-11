@@ -2,22 +2,10 @@
 
 import { useState, useCallback } from "react";
 import { clsx } from "clsx";
-import type { Category, Motion, QuizQuestion } from "@/types";
-import { armMotions } from "@/data/arm-motions";
-import { steps } from "@/data/steps";
-import { jumps } from "@/data/jumps";
-import { turns } from "@/data/turns";
-import { kicks } from "@/data/kicks";
+import type { Category, QuizQuestion } from "@/types";
+import { allMotions } from "@/data/categories";
 import { generateQuestions, QUIZ_COUNT } from "@/lib/quiz";
 import { Ruby } from "./Ruby";
-
-const allMotions: Motion[] = [
-  ...armMotions,
-  ...steps,
-  ...jumps,
-  ...turns,
-  ...kicks,
-];
 
 type QuizCategory = Category | "all";
 

@@ -1,12 +1,6 @@
-import { armMotions } from "./arm-motions";
-import { steps } from "./steps";
-import { jumps } from "./jumps";
-import { turns } from "./turns";
-import { kicks } from "./kicks";
+import { allMotions } from "./categories";
 
 describe("all motions cross-category", () => {
-  const allMotions = [...armMotions, ...steps, ...jumps, ...turns, ...kicks];
-
   it("should have globally unique ids", () => {
     const ids = allMotions.map((m) => m.id);
     expect(new Set(ids).size).toBe(ids.length);

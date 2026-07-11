@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #FF6B8A;
-  --color-primary-dark: #E5527A;
-  --color-primary-light: #FFB3C6;
-  --color-secondary: #6B8AFF;
-  --color-secondary-dark: #5270E5;
-  --color-accent: #FFD700;
-  --color-accent-dark: #E5C200;
-  --color-bg: #FFF8FA;
+  --color-primary: #F45B7A;
+  --color-primary-dark: #CF3E61;
+  --color-primary-light: #FFC6D2;
+  --color-secondary: #6677E8;
+  --color-secondary-dark: #4857BE;
+  --color-accent: #FFD85C;
+  --color-accent-dark: #E7B928;
+  --color-bg: #FFF9F5;
   --color-surface: #FFFFFF;
-  --color-text: #2D2D2D;
-  --color-text-muted: #6B7280;
+  --color-text: #302731;
+  --color-text-muted: #716875;
   --color-easy: #34D399;
   --color-easy-bg: #D1FAE5;
   --color-medium: #FBBF24;
@@ -38,11 +38,46 @@
   --color-medium-bg: var(--color-medium-bg);
   --color-hard: var(--color-hard);
   --color-hard-bg: var(--color-hard-bg);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-text);
+  font-feature-settings: "palt";
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.hero-grid {
+  background-color: #fff7f2;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgb(255 216 92 / 22%) 0 8%, transparent 8.5%),
+    radial-gradient(circle at 88% 14%, rgb(244 91 122 / 12%) 0 12%, transparent 12.5%),
+    linear-gradient(rgb(244 91 122 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(244 91 122 / 5%) 1px, transparent 1px);
+  background-size: auto, auto, 28px 28px, 28px 28px;
+}
+
+.category-coral { background: #fff0f2; border-color: #ffd0d8; }
+.category-blue { background: #eef2ff; border-color: #cfd8ff; }
+.category-yellow { background: #fff8db; border-color: #f7e49c; }
+.category-purple { background: #f5efff; border-color: #dfd0fa; }
+.category-mint { background: #eafaf4; border-color: #c5eadc; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

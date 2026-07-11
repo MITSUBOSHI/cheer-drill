@@ -1,23 +1,18 @@
 import { clsx } from "clsx";
 import type { Difficulty } from "@/types";
-
-const labels: Record<Difficulty, string> = {
-  easy: "かんたん",
-  medium: "ふつう",
-  hard: "むずかしい",
-};
+import { DIFFICULTY_LABELS } from "@/lib/difficulty";
 
 export function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
   return (
     <span
       className={clsx(
-        "inline-block px-2 py-0.5 rounded-full text-xs font-bold",
+        "inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-xs font-extrabold",
         difficulty === "easy" && "bg-easy-bg text-green-800",
         difficulty === "medium" && "bg-medium-bg text-yellow-800",
         difficulty === "hard" && "bg-hard-bg text-red-800"
       )}
     >
-      {labels[difficulty]}
+      {DIFFICULTY_LABELS[difficulty]}
     </span>
   );
 }

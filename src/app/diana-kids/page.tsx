@@ -50,7 +50,6 @@ Wing！！今広げて
 仲間と共に　羽ばたく未来へ
 更新していく　最高の自分を`;
 
-// Simple hash to avoid storing password in plain text
 async function hashPassword(password: string): Promise<string> {
   const encoder = new TextEncoder();
   const data = encoder.encode(password);
@@ -59,7 +58,6 @@ async function hashPassword(password: string): Promise<string> {
   return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// SHA-256 hash of "diana2006"
 const PASSWORD_HASH =
   "adfefe958574ae9a0be51524c0b2c275b76d034b31b01ef4febbea32d6a095c9";
 
@@ -90,11 +88,14 @@ export default function DianaKidsPage() {
           diana kids
         </h1>
         <p className="text-text-muted mb-6 text-sm">
-          <Ruby>このページは限定公開です。パスワードを入力してください。</Ruby>
+          <Ruby>このページは共有パスコードで表示を制限しています。パスコードを入力してください。</Ruby>
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <input
             type="password"
+            name="passcode"
+            autoComplete="current-password"
+            aria-label="パスコード"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="パスワード"

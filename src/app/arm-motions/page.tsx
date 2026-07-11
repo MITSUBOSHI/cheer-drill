@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { armMotions } from "@/data/arm-motions";
-import { MotionList } from "@/components/MotionList";
-import { Ruby } from "@/components/Ruby";
+import { categoryById } from "@/data/categories";
+import { CategoryIndexPage } from "@/components/CategoryIndexPage";
 
 export const metadata: Metadata = {
   title: "アームモーション一覧 | チアドリル",
@@ -11,14 +10,9 @@ export const metadata: Metadata = {
 
 export default function ArmMotionsPage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-extrabold text-text mb-2">
-        アームモーション
-      </h1>
-      <p className="text-text-muted mb-6">
-        <Ruby>チアリーディングの基本となる26種類のアームモーション。ひとつずつマスターしよう！</Ruby>
-      </p>
-      <MotionList motions={armMotions} />
-    </div>
+    <CategoryIndexPage
+      category={categoryById["arm-motion"]}
+      description="チアの基本になる、うでのポーズ。見たい形をえらんで、手の向きや力の入れ方を見てみよう！"
+    />
   );
 }

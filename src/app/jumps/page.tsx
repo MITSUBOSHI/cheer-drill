@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { jumps } from "@/data/jumps";
-import { MotionList } from "@/components/MotionList";
-import { Ruby } from "@/components/Ruby";
+import { categoryById } from "@/data/categories";
+import { CategoryIndexPage } from "@/components/CategoryIndexPage";
 
 export const metadata: Metadata = {
   title: "ジャンプ一覧 | チアドリル",
@@ -11,14 +10,9 @@ export const metadata: Metadata = {
 
 export default function JumpsPage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-extrabold text-text mb-2">
-        ジャンプ
-      </h1>
-      <p className="text-text-muted mb-6">
-        <Ruby>高くかっこよく跳ぼう！5種類のジャンプテクニックを練習しよう！</Ruby>
-      </p>
-      <MotionList motions={jumps} />
-    </div>
+    <CategoryIndexPage
+      category={categoryById["jump"]}
+      description="空中でポーズを決めるジャンプの技。形やコツを見て、安全な場所で少しずつやってみよう！"
+    />
   );
 }
