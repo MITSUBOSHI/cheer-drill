@@ -85,7 +85,7 @@ export default function DianaKidsPage() {
     return (
       <div className="max-w-sm mx-auto px-4 py-16 text-center">
         <h1 className="text-2xl font-extrabold text-text mb-6">
-          diana kids
+          <Ruby>diana kids</Ruby>
         </h1>
         <p className="text-text-muted mb-6 text-sm">
           <Ruby>このページは共有パスコードで表示を制限しています。パスコードを入力してください。</Ruby>
@@ -118,7 +118,7 @@ export default function DianaKidsPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <h1 className="text-2xl font-extrabold text-text mb-8">
-        diana kids
+        <Ruby>diana kids</Ruby>
       </h1>
 
       {/* 4つのお約束 */}
@@ -153,7 +153,7 @@ export default function DianaKidsPage() {
           className="w-full mb-4"
           src={`${assetPrefix}/2026-wing.mp3`}
         >
-          お使いのブラウザは音声再生に対応していません。
+          <Ruby>お使いのブラウザは音声再生に対応していません。</Ruby>
         </audio>
         <div className="text-text leading-loose whitespace-pre-line">
           <Ruby>{LYRICS}</Ruby>
@@ -170,7 +170,7 @@ export default function DianaKidsPage() {
           className="w-full"
           src={`${assetPrefix}/pom-dance.mp3`}
         >
-          お使いのブラウザは音声再生に対応していません。
+          <Ruby>お使いのブラウザは音声再生に対応していません。</Ruby>
         </audio>
       </section>
 
@@ -208,7 +208,7 @@ export default function DianaKidsPage() {
                 className="w-full rounded-lg bg-black"
                 src={`${assetPrefix}/videos/${v.src}`}
               >
-                お使いのブラウザは動画再生に対応していません。
+                <Ruby>お使いのブラウザは動画再生に対応していません。</Ruby>
               </video>
             </div>
           ))}
@@ -238,7 +238,7 @@ export default function DianaKidsPage() {
                 className="w-full rounded-lg bg-black"
                 src={`${assetPrefix}/videos/${v.src}`}
               >
-                お使いのブラウザは動画再生に対応していません。
+                <Ruby>お使いのブラウザは動画再生に対応していません。</Ruby>
               </video>
             </div>
           ))}

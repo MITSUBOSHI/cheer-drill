@@ -51,14 +51,14 @@ export function MotionDetail({
       <article className="overflow-hidden rounded-[2rem] border border-primary/10 bg-surface shadow-[0_12px_40px_rgba(80,50,70,0.08)]">
         <div className="bg-gradient-to-br from-primary-light/35 via-white to-secondary/10 p-6 sm:p-8">
           <div className="mb-4 flex items-center gap-2 text-xs font-black tracking-widest text-primary">
-            <span aria-hidden="true">📖</span> CHEER TECHNIQUE
+            <span aria-hidden="true">📖</span> <Ruby>CHEER TECHNIQUE</Ruby>
           </div>
           <div className="flex items-start justify-between gap-3">
           <div>
             <h1 className="text-3xl font-black tracking-tight text-text sm:text-4xl">
-              {motion.nameJa}
+              <Ruby>{motion.nameJa}</Ruby>
             </h1>
-            <p className="mt-1 text-sm font-bold text-text-muted">{motion.nameEn}</p>
+            <p className="mt-1 text-sm font-bold text-text-muted"><Ruby>{motion.nameEn}</Ruby></p>
           </div>
           <DifficultyBadge difficulty={motion.difficulty} />
           </div>
@@ -80,7 +80,7 @@ export function MotionDetail({
             </p>
             <YouTubeEmbed
               videoId={motion.youtubeVideoId}
-              title={`${motion.nameJa}の参考動画`}
+              title={`$<Ruby>{motion.nameJa}</Ruby>の参考動画`}
               className="rounded-2xl ring-1 ring-black/5"
             />
           </div>

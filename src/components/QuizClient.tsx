@@ -134,7 +134,7 @@ export function QuizClient() {
             onClick={() => start(category)}
             className="bg-primary text-white font-bold px-6 py-3 rounded-full hover:bg-primary-dark transition-colors"
           >
-            もう一回チャレンジ！
+            <Ruby>もう一回チャレンジ！</Ruby>
           </button>
           <button
             onClick={backToSelect}
@@ -198,9 +198,9 @@ export function QuizClient() {
                   "border-gray-100 opacity-50"
               )}
             >
-              <span className="block text-sm">{choice.nameJa}</span>
+              <span className="block text-sm"><Ruby>{choice.nameJa}</Ruby></span>
               <span className="block text-xs text-text-muted mt-0.5">
-                {choice.nameEn}
+                <Ruby>{choice.nameEn}</Ruby>
               </span>
             </button>
           );

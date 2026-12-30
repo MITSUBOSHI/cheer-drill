@@ -66,7 +66,7 @@ export default function Home() {
             <div className="relative rotate-2 rounded-[2.5rem] border-4 border-white bg-white p-5 shadow-[0_20px_60px_rgba(87,57,80,0.16)]">
               <div className="rounded-[1.8rem] bg-gradient-to-br from-primary-light/40 via-bg to-secondary/10 px-6 py-8 text-center">
                 <div className="text-8xl drop-shadow-sm">📣</div>
-                <p className="mt-4 text-sm font-black tracking-[0.18em] text-primary">CHEER ENCYCLOPEDIA</p>
+                <p className="mt-4 text-sm font-black tracking-[0.18em] text-primary"><Ruby>CHEER ENCYCLOPEDIA</Ruby></p>
                 <div className="mt-5 flex justify-center gap-2">
                   {categories.map((category) => (
                     <span key={category.id} className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-xl shadow-sm">{category.emoji}</span>
@@ -81,7 +81,7 @@ export default function Home() {
       <section id="categories" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:py-16">
         <div className="mb-8 sm:flex sm:items-end sm:justify-between">
           <div>
-            <p className="mb-2 text-sm font-black tracking-widest text-primary">どんな動きをする？</p>
+            <p className="mb-2 text-sm font-black tracking-widest text-primary"><Ruby>どんな動きをする？</Ruby></p>
             <h2 className="text-3xl font-black tracking-tight text-text sm:text-4xl">
               <Ruby>動きから技をさがそう</Ruby>
             </h2>
@@ -103,11 +103,11 @@ export default function Home() {
                   {category.emoji}
                 </span>
                 <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-extrabold text-text-muted">
-                  {category.count}種類
+                  <Ruby>{`${category.count}種類`}</Ruby>
                 </span>
               </div>
-              <p className="mt-5 text-xs font-black tracking-wider text-text-muted">{category.eyebrow}</p>
-              <h2 className="mt-1 text-xl font-black text-text">{category.title}</h2>
+              <p className="mt-5 text-xs font-black tracking-wider text-text-muted"><Ruby>{category.eyebrow}</Ruby></p>
+              <h2 className="mt-1 text-xl font-black text-text"><Ruby>{category.title}</Ruby></h2>
               <p className="mt-2 text-sm font-medium leading-6 text-text-muted">
                 <Ruby>{category.description}</Ruby>
               </p>

@@ -56,7 +56,7 @@ export function MotionList({ motions }: { motions: Motion[] }) {
       </div>
       {filtered.length === 0 && (
         <p className="text-center text-text-muted py-8">
-          この難易度のモーションはありません
+          <Ruby>この難易度のモーションはありません</Ruby>
         </p>
       )}
     </div>

@@ -25,7 +25,7 @@ export default function BayStarsPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <h1 className="text-2xl font-extrabold text-text mb-2">
-        BayStars
+        <Ruby>BayStars</Ruby>
       </h1>
       <p className="text-text-muted mb-8">
         <Ruby>横浜DeNAベイスターズの応援ダンスを覚えよう！</Ruby>
@@ -50,7 +50,7 @@ export default function BayStarsPage() {
           href="/diana-kids"
           className="inline-block bg-primary text-white font-bold px-6 py-3 rounded-full hover:bg-primary-dark transition-colors"
         >
-          diana kids
+          <Ruby>diana kids</Ruby>
         </Link>
       </div>
     </div>

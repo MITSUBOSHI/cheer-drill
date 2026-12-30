@@ -29,7 +29,7 @@ export function MotionCard({
               ⭐
             </span>
           )}
-          {motion.nameJa}
+          <Ruby>{motion.nameJa}</Ruby>
         </h3>
         <DifficultyBadge difficulty={motion.difficulty} />
       </div>
@@ -37,7 +37,7 @@ export function MotionCard({
         <Ruby>{motion.description}</Ruby>
       </p>
       <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-        <p className="text-xs font-bold text-text-muted opacity-70">{motion.nameEn}</p>
+        <p className="text-xs font-bold text-text-muted opacity-70"><Ruby>{motion.nameEn}</Ruby></p>
         <span className="grid h-9 w-9 place-items-center rounded-full bg-primary/10 font-black text-primary transition-colors group-hover:bg-primary group-hover:text-white" aria-hidden="true">→</span>
       </div>
     </Link>
